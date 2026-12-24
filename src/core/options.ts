@@ -24,6 +24,9 @@ export type OptionsResolved = Pick<Options, 'enforce'> & {
   transform: TransformOptions | false
 }
 
+const RE_SCRIPT = /\.[cm]?[jt]sx?$/
+const RE_NODE_MODULES = /node_modules/
+
 export function resolveOptions(options: Options): OptionsResolved {
   let { transform = false } = options
   if (transform === true) {
@@ -36,8 +39,8 @@ export function resolveOptions(options: Options): OptionsResolved {
     transform: transform
       ? {
           ...transform,
-          include: transform.include || [/\.[cm]?[jt]sx?$/],
-          exclude: transform.exclude || [/node_modules/],
+          include: transform.include || [RE_SCRIPT],
+          exclude: transform.exclude || [RE_NODE_MODULES],
           options: transform.options || {},
         }
       : false,

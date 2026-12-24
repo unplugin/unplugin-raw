@@ -7,6 +7,7 @@ import type { PluginContext } from 'rollup'
 const rawRE = /[&?]raw(?:&|$)/
 const bytesRE = /[&?]bytes(?:&|$)/
 const postfixRE = /[#?].*$/s
+const anyRE = /.*/
 function cleanUrl(url: string) {
   return url.replace(postfixRE, '')
 }
@@ -79,7 +80,7 @@ const unplugin: UnpluginInstance<Options | undefined, false> = createUnplugin(
 
       esbuild: {
         setup(build) {
-          build.onLoad({ filter: /.*/ }, async (args) => {
+          build.onLoad({ filter: anyRE }, async (args) => {
             const type = args.with.type
             if (type === 'text' || type === 'bytes') {
               const contents = await transformRaw(
