@@ -67,7 +67,13 @@ const unplugin: UnpluginInstance<Options | undefined, false> = createUnplugin(
             contents = `export default new Uint8Array([${contents.join(', ')}])`
           }
 
-          return contents
+          return {
+            code: contents,
+            map: null,
+            // With `experimental.importAttributes`, Rolldown derives the module type
+            // from the `type` attribute, but the contents are already JavaScript.
+            moduleType: 'js',
+          }
         },
       },
 

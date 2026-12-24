@@ -118,3 +118,44 @@ test('rolldown', async () => {
   })
   expect(output[0].code).matchSnapshot()
 })
+
+test('vite with import attributes', async () => {
+  const output = (await vite({
+    root: resolveDir,
+    plugins: [
+      Raw.vite({
+        transform: true,
+      }),
+      rollupPlugin(rollupCode),
+    ],
+    build: {
+      rolldownOptions: {
+        input: [entryFile],
+        experimental: {
+          importAttributes: true,
+        },
+      },
+      minify: false,
+      write: false,
+    },
+    logLevel: 'silent',
+  })) as RolldownOutput
+  expect(output.output[0].code).matchSnapshot()
+})
+
+test('rolldown with import attributes', async () => {
+  const { output } = await rolldown({
+    input: [entryFile],
+    plugins: [
+      Raw.rolldown({
+        transform: true,
+      }),
+      rollupPlugin(rollupCode),
+    ],
+    experimental: {
+      importAttributes: true,
+    },
+    write: false,
+  })
+  expect(output[0].code).matchSnapshot()
+})

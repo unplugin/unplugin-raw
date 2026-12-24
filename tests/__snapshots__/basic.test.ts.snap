@@ -22,22 +22,39 @@ console.log(ts_default, js_default, jsx_default, with_default, abc_default);
 `;
 
 exports[`rolldown 1`] = `
-"//#region tests/fixtures/ts.ts?raw
+"// tests/fixtures/ts.ts?raw
 var ts_default = "export const msg = \\"hello ts\\";\\n";
 
-//#endregion
-//#region tests/fixtures/js.js?raw
+// tests/fixtures/js.js?raw
 var js_default = "export const msg = \\"hello js\\";\\n";
 
-//#endregion
-//#region tests/fixtures/jsx.jsx?raw
+// tests/fixtures/jsx.jsx?raw
 var jsx_default = "export const msg = /* @__PURE__ */ React.createElement(\\"div\\", null, \\"hello jsx\\");\\n";
 
-//#endregion
-//#region tests/fixtures/main.js
+// tests/fixtures/main.js
 console.log(ts_default, js_default, jsx_default);
+"
+`;
 
-//#endregion"
+exports[`rolldown with import attributes 1`] = `
+"// tests/fixtures/ts.ts?raw
+var ts_default = "export const msg = \\"hello ts\\";\\n";
+// tests/fixtures/js.js?raw
+var js_default = "export const msg = \\"hello js\\";\\n";
+// tests/fixtures/jsx.jsx?raw
+var jsx_default = "export const msg = /* @__PURE__ */ React.createElement(\\"div\\", null, \\"hello jsx\\");\\n";
+// tests/fixtures/with.js?raw with { type: "text" }
+var with_default = "export const msg = \\"hello with\\";\\n";
+// tests/fixtures/abc.txt?bytes with { type: "bytes" }
+var abc_default = new Uint8Array([
+	97,
+	98,
+	99,
+	10
+]);
+// tests/fixtures/main.js
+console.log(ts_default, js_default, jsx_default, with_default, abc_default);
+"
 `;
 
 exports[`rollup 1`] = `
@@ -56,20 +73,37 @@ console.log(text, text2, text3, text4, bytes1);
 `;
 
 exports[`vite 1`] = `
-"//#region tests/fixtures/ts.ts?raw
+"// tests/fixtures/ts.ts?raw
 var ts_default = "export const msg = \\"hello ts\\";\\n";
 
-//#endregion
-//#region tests/fixtures/js.js?raw
+// tests/fixtures/js.js?raw
 var js_default = "export const msg = \\"hello js\\";\\n";
 
-//#endregion
-//#region tests/fixtures/jsx.jsx?raw
+// tests/fixtures/jsx.jsx?raw
 var jsx_default = "export const msg = /* @__PURE__ */ React.createElement(\\"div\\", null, \\"hello jsx\\");\\n";
 
-//#endregion
-//#region tests/fixtures/main.js
+// tests/fixtures/main.js
 console.log(ts_default, js_default, jsx_default);
+"
+`;
 
-//#endregion"
+exports[`vite with import attributes 1`] = `
+"// tests/fixtures/ts.ts?raw
+var ts_default = "export const msg = \\"hello ts\\";\\n";
+// tests/fixtures/js.js?raw
+var js_default = "export const msg = \\"hello js\\";\\n";
+// tests/fixtures/jsx.jsx?raw
+var jsx_default = "export const msg = /* @__PURE__ */ React.createElement(\\"div\\", null, \\"hello jsx\\");\\n";
+// tests/fixtures/with.js?raw with { type: "text" }
+var with_default = "export const msg = \\"hello with\\";\\n";
+// tests/fixtures/abc.txt?bytes with { type: "bytes" }
+var abc_default = new Uint8Array([
+	97,
+	98,
+	99,
+	10
+]);
+// tests/fixtures/main.js
+console.log(ts_default, js_default, jsx_default, with_default, abc_default);
+"
 `;

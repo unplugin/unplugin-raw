@@ -6,6 +6,14 @@
 
 Transform file to a default-export string, and can be transformed by esbuild.
 
+> [!TIP]
+> **You may not need this plugin with Rolldown.** Rolldown 1.3+ natively supports
+> `with { type: 'text' }` and `with { type: 'bytes' }` when
+> [`experimental.importAttributes`](https://rolldown.rs/in-depth/import-attributes) is enabled.
+>
+> This plugin is still useful if you want to transform files with esbuild before importing them as text,
+> use the `?raw` and `?bytes` queries, or share the same syntax across bundlers.
+
 ## Installation
 
 ```bash
@@ -100,9 +108,40 @@ import text from './js.js?raw'
 import text2 from './jsx.jsx?raw'
 import bytes from './png.png?bytes'
 import text3 from './ts.ts?raw'
-// Import attributes (Rolldown and Vite 8+ doesn't support this syntax)
+// Import attributes (Rolldown and Vite 8+ require extra configuration, see below)
 import text4 from './with.js' with { type: 'text' }
 import bytes2 from './with.png' with { type: 'bytes' }
+```
+
+### Import Attributes in Rolldown and Vite
+
+To use import attributes with this plugin, Rolldown 1.3+ is required with the `experimental.importAttributes` option enabled.
+
+```ts
+// rolldown.config.js
+export default {
+  experimental: {
+    importAttributes: true,
+  },
+  plugins: [Raw()],
+}
+```
+
+For Vite 8, use a version that bundles Rolldown 1.3+ (e.g. Vite 8.4.5).
+This only works in builds. The dev server doesn't support import attributes yet, so use `?raw` and `?bytes` there.
+
+```ts
+// vite.config.ts
+export default defineConfig({
+  build: {
+    rolldownOptions: {
+      experimental: {
+        importAttributes: true,
+      },
+    },
+  },
+  plugins: [Raw()],
+})
 ```
 
 ## Sponsors
